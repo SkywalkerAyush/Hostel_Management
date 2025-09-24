@@ -1,0 +1,26 @@
+{% comment %} <div id="parcel-stats-card" class="bg-green-500 text-white rounded-lg shadow-md">
+    <div class="p-4">
+        <h3 class="text-lg font-semibold">Parcels Delivered</h3>
+        <p class="text-3xl font-bold mt-1">{{ pending_parcels_count }}</p>
+        <p class="text-sm text-green-100">Awaiting Pickup</p>
+    </div>
+    <a href="{% url 'parcel-list' %}" class="block bg-green-600 hover:bg-green-700 p-3 text-center text-sm font-medium rounded-b-lg">
+        View Details <span class="ml-1">&rarr;</span>
+    </a>
+</div> {% endcomment %}
+
+<div id="parcel-stats-card" 
+     class="bg-green-500 text-white rounded-lg shadow-md"
+     hx-get="{% url 'get-parcel-stats-card' %}" 
+     hx-trigger="parcelUpdated from:body"
+     hx-swap="outerHTML">
+
+    <div class="p-4">
+        <h3 class="text-lg font-semibold">Parcels</h3>
+        <p class="text-3xl font-bold mt-1">{{ pending_parcels_count }}</p>
+        <p class="text-sm text-green-100">Awaiting Pickup</p>
+    </div>
+    <a href="{% url 'parcel-list' %}" class="block bg-green-600 hover:bg-green-700 p-3 text-center text-sm font-medium rounded-b-lg">
+        View Details <span class="ml-1">&rarr;</span>
+    </a>
+</div>

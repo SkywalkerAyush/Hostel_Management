@@ -1,0 +1,38 @@
+{% load static %}
+<div id="machine-card-{{ machine.id }}" class="border rounded-lg p-4 text-center flex flex-col">
+    
+    <img src="{% static 'images/washing_machine_icon.png' %}" alt="Washing Machine" class="washing-machine-icon">
+
+    <p class="mt-2 font-semibold">Machine {{ machine.machine_number }}</p>
+    
+    {% if machine.status == 'AVAILABLE' %}
+        <p class="text-sm text-green-600">Available</p>
+        <form>
+            {% csrf_token %}
+            <button
+                hx-post="{% url 'update-machine-status' machine.id %}"
+                hx-target="#machine-card-{{ machine.id }}"
+                hx-swap="outerHTML"
+                class="mt-2 w-full text-sm bg-blue-500 hover:bg-blue-600 text-white py-1 px-2 rounded-md">
+                Start Use
+            </button>
+        </form>
+
+    {% elif machine.status == 'IN_USE' %}
+        <p class="text-sm text-red-600">In Use</p>
+        <form>
+            {% csrf_token %}
+            <button
+                hx-post="{% url 'update-machine-status' machine.id %}"
+                hx-target="#machine-card-{{ machine.id }}"
+                hx-swap="outerHTML"
+                class="mt-2 w-full text-sm bg-red-500 hover:bg-red-600 text-white py-1 px-2 rounded-md">
+                Mark as Free
+            </button>
+        </form>
+
+    {% else %}
+        <p class="text-sm text-gray-500">Out of Order</p>
+        <button class="mt-2 w-full text-sm bg-gray-500 text-white py-1 px-2 rounded-md cursor-not-allowed" disabled>Unavailable</button>
+    {% endif %}
+</div>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Washing Machine
+Status - {{ block.super }}{% endblock %} {% block content %}
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Washing Machine Status</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  {% for room in washing_rooms %}
+  <div class="bg-white p-6 rounded-lg shadow-md flex flex-col">
+    <h2 class="text-xl font-bold text-gray-800">{{ room.room_code }}</h2>
+    <p class="text-sm text-gray-500 mb-4">{{ room.description }}</p>
+
+    <div class="grid grid-cols-2 gap-4 mt-auto">
+      {% for machine in room.machines.all %}
+      {% include 'facilities/partials/machine_card.html' %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard - {{ block.super }}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Welcome, {{ user.first_name|default:user.username }}!</h1>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    
+    <div class="bg-green-500 text-white rounded-lg shadow-md">
+        <div class="p-4">
+            <h3 class="text-lg font-semibold">My Pending Parcels</h3>
+            <p class="text-3xl font-bold mt-1">{{ my_parcels_count }}</p>
+            <p class="text-sm text-green-100">Awaiting Pickup</p>
+        </div>
+        <a href="{% url 'parcel-list' %}" class="block bg-green-600 hover:bg-green-700 p-3 text-center text-sm font-medium rounded-b-lg">
+            View My Parcels <span class="ml-1">&rarr;</span>
+        </a>
+    </div>
+
+    <div class="bg-red-500 text-white rounded-lg shadow-md">
+        <div class="p-4">
+            <h3 class="text-lg font-semibold">My Borrowed Equipment</h3>
+            <p class="text-3xl font-bold mt-1">{{ my_loans_count }}</p>
+            <p class="text-sm text-red-100">Items to be returned</p>
+        </div>
+        <a href="{% url 'equipment-list' %}" class="block bg-red-600 hover:bg-red-700 p-3 text-center text-sm font-medium rounded-b-lg">
+            View My Items <span class="ml-1">&rarr;</span>
+        </a>
+    </div>
+
+    <div class="bg-blue-500 text-white rounded-lg shadow-md">
+        <div class="p-4">
+            <h3 class="text-lg font-semibold">My Active Requests</h3>
+            <p class="text-3xl font-bold mt-1">{{ my_requests_count }}</p>
+            <p class="text-sm text-blue-100">Pending or In Progress</p>
+        </div>
+        <a href="{% url 'service-dispatch' %}" class="block bg-blue-600 hover:bg-blue-700 p-3 text-center text-sm font-medium rounded-b-lg">
+            Submit a New Request <span class="ml-1">&rarr;</span>
+        </a>
+    </div>
+
+</div>
+{% endblock %}

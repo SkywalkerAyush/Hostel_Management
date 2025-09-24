@@ -1,0 +1,36 @@
+/* static/src/input.css */
+
+/* These are the required Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* These are your custom styles from the HTML file */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* A light gray background for the page */
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Add this class for the washing machine image */
+/* Custom class to control washing machine image size */
+.washing-machine-icon {
+    width: 4rem; /* 64px */
+    height: 4rem; /* 64px */
+    margin-left: auto;
+    margin-right: auto;
+}
+

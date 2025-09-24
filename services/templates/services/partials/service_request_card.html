@@ -1,0 +1,35 @@
+<div class="bg-white p-4 rounded-lg shadow-md flex items-center justify-between">
+        <div class="flex-grow">
+            <p class="font-bold text-gray-800">{{ req.get_category_display }}</p>
+            <p class="text-sm text-gray-600">
+                From: <span class="font-medium">{{ req.student.username }}</span>
+                {% if req.room_number %} | Room: <span class="font-medium">{{ req.room_number }}</span>{% endif %}
+            </p>
+            <p class="text-xs text-gray-500 mt-1">Submitted: {{ req.created_at|date:"d M Y, P" }}</p>
+        </div>
+        
+        <div class="mx-4">
+            {% if req.status == 'PENDING' %}
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-yellow-200 text-yellow-800">{{ req.get_status_display }}</span>
+            {% elif req.status == 'IN_PROGRESS' %}
+                <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-blue-200 text-blue-800">{{ req.get_status_display }}</span>
+            {% else %}
+                 <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-green-200 text-green-800">{{ req.get_status_display }}</span>
+            {% endif %}
+        </div>
+
+        <div>
+    {% if req.status != 'RESOLVED' %}
+        <form>
+            {% csrf_token %}
+            <button
+                hx-post="{% url 'resolve-service-request' req.id %}"
+                hx-target="closest .flex"
+                hx-swap="outerHTML"
+                class="text-sm bg-green-500 hover:bg-green-600 text-white py-2 px-4 rounded-md">
+                Mark as Resolved
+            </button>
+        </form>
+    {% endif %}
+</div>
+    </div>

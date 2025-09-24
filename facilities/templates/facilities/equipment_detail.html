@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ equipment_type.name }} Details - {{ block.super }}{% endblock %}
+
+{% block content %}
+<h1 class="text-3xl font-bold text-gray-800 mb-6">Details for {{ equipment_type.name }}</h1>
+
+<div class="bg-white p-6 rounded-lg shadow-md">
+    <div class="space-y-4">
+        {% for item in items %}
+            {% include 'facilities/partials/equipment_item_row.html' %}
+        {% empty %}
+            <p class="text-center text-gray-500 py-4">No items of this type have been added yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

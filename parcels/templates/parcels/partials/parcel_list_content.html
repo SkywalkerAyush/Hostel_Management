@@ -1,0 +1,24 @@
+{% for parcel in parcels %}
+    <div id="parcel-{{ parcel.id }}" class="p-4 border rounded-lg flex justify-between items-center hover:bg-gray-50">
+        <div>
+            <p class="font-bold text-gray-800">{{ parcel.student.username }}</p>
+            <p class="text-sm text-gray-600">{{ parcel.description|default:"No description" }}</p>
+            <p class="text-xs text-gray-500 mt-1">Arrived: {{ parcel.received_at|date:"d M Y, P" }}</p>
+        </div>
+        <div>
+            <form>
+                {% csrf_token %}
+                <button 
+                    hx-post="{% url 'collect-parcel' parcel.id %}"
+                    hx-target="#parcel-{{ parcel.id }}"
+                    hx-swap="outerHTML"
+                    hx-confirm="Are you sure this parcel has been collected?"
+                    class="text-sm bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded-md">
+                    Mark as Collected
+                </button>
+            </form>
+        </div>
+    </div>
+{% empty %}
+    <p class="text-center text-gray-500 py-4">No pending parcels at the moment. Good job!</p>
+{% endfor %}

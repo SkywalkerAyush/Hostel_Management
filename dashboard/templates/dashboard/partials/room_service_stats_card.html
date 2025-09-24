@@ -1,0 +1,16 @@
+<div id="room-service-stats-card" 
+     class="bg-blue-500 text-white rounded-lg shadow-md"
+     hx-get="{% url 'get-room-service-stats-card' %}" 
+     hx-trigger="requestUpdated from:body"
+     hx-swap="outerHTML">
+
+    <div class="p-4">
+        <h3 class="text-lg font-semibold">Room Service Requests</h3>
+        <p class="text-3xl font-bold mt-1">{{ pending_requests_count }}</p>
+        <p class="text-sm text-blue-100">Pending</p>
+    </div>
+    <a href="{% url 'service-dispatch' %}" class="block bg-blue-600 hover:bg-blue-700 p-3 text-center text-sm font-medium rounded-b-lg">
+        View Details <span class="ml-1">&rarr;</span>
+    </a>
+</div>
+ 

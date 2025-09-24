@@ -1,0 +1,16 @@
+<li class="parcel-item" id="parcel-{{ parcel.id }}">
+    <strong>For:</strong> {{ parcel.student_name }} <br>
+    <strong>Description:</strong> {{ parcel.description }} <br>
+    <strong>Received:</strong> {{ parcel.received_at|date:"d M Y, P" }}
+    
+    <form style="display: inline; margin-top: 10px;">
+        {% csrf_token %}
+        <button 
+            hx-post="{% url 'collect-parcel' parcel.id %}"
+            hx-target="#parcel-{{ parcel.id }}"
+            hx-swap="outerHTML"
+            hx-confirm="Are you sure this parcel has been collected?">
+            Mark as Collected
+        </button>
+    </form>
+</li>

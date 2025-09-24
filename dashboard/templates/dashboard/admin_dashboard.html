@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - Brahmaputra Hostel{% endblock title %}
+
+{% block content %}
+    <h1 class="text-3xl font-bold text-gray-800 mb-6">Dashboard</h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div id="room-service-stats-card-wrapper">
+             {% include 'dashboard/partials/room_service_stats_card.html' %}
+        </div>
+
+        <div>
+            {% include 'dashboard/partials/parcel_stats_card.html' %}
+        </div>
+
+        <div class="bg-yellow-500 text-white rounded-lg shadow-md">
+            <div class="p-4">
+                <h3 class="text-lg font-semibold">Laundry Machines</h3>
+                <p class="text-3xl font-bold mt-1">
+                    {{ available_machines_count }} / {{ total_machines_count }}
+                </p>
+                <p class="text-sm text-yellow-100">Available</p>
+            </div>
+            <a href="{% url 'washing-machine-list' %}" class="block bg-yellow-600 hover:bg-yellow-700 p-3 text-center text-sm font-medium rounded-b-lg">
+                View Details <span class="ml-1">&rarr;</span>
+            </a>
+        </div>
+
+        <div class="bg-red-500 text-white rounded-lg shadow-md">
+            <div class="p-4">
+                <h3 class="text-lg font-semibold">Equipment Overdue</h3>
+                <p class="text-3xl font-bold mt-1">{{ overdue_equipment_count }}</p>
+                <p class="text-sm text-red-100">Items to be returned</p>
+            </div>
+            <a href="{% url 'equipment-list' %}" class="block bg-red-600 hover:bg-red-700 p-3 text-center text-sm font-medium rounded-b-lg">
+                View Details <span class="ml-1">&rarr;</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="mt-8 bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Recent Parcel Arrivals</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="text-sm font-semibold text-gray-600 border-b-2 border-gray-200">
+                        <th class="py-3 px-4">Boarder</th>
+                        <th class="py-3 px-4">Time</th>
+                        <th class="py-3 px-4">Status</th>
+                        <th class="py-3 px-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="text-gray-700">
+                    {% for parcel in recent_parcels %}
+                        <tr class="border-b border-gray-200 hover:bg-gray-50" id="parcel-row-{{ parcel.id }}">
+                            <td class="py-4 px-4">{{ parcel.student.username }}</td>
+                            <td class="py-4 px-4">{{ parcel.received_at|date:"d M Y, P" }}</td>
+                            <td class="py-4 px-4"><span class="bg-blue-200 text-blue-800 text-xs font-medium px-2.5 py-1 rounded-full">Arrived</span></td>
+                            <td class="py-4 px-4">
+                                <form>
+                                    {% csrf_token %}
+                                    <button 
+                                        hx-post="{% url 'collect-parcel' parcel.id %}"
+                                        hx-target="#parcel-row-{{ parcel.id }}"
+                                        hx-swap="outerHTML"
+                                        hx-confirm="Acknowledge collection of this parcel?"
+                                        class="text-sm bg-green-500 hover:bg-green-600 text-white py-1 px-3 rounded-md">
+                                        Acknowledge
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="4" class="py-4 px-4 text-center text-gray-500">No pending parcels to show.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock content %}
